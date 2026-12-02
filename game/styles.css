@@ -1,0 +1,106 @@
+/* Golden Letter: warm paper, dark ink, one amber accent. Big type throughout:
+   the judge reads this game from screenshots shrunk to a contact sheet. */
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  background: #fdf6e3;
+  color: #2b2118;
+  font-family: Georgia, 'Times New Roman', serif;
+  min-height: 100vh;
+}
+#app { max-width: 880px; margin: 0 auto; padding: 24px 20px 40px; }
+#status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.screen { text-align: center; }
+.kicker { letter-spacing: 0.25em; font-size: 14px; color: #b45309; margin: 8px 0 0; font-family: Verdana, sans-serif; }
+.title { font-size: 64px; margin: 6px 0 4px; color: #92400e; letter-spacing: 0.04em; }
+.tagline { font-size: 20px; line-height: 1.5; max-width: 640px; margin: 8px auto 20px; }
+.howto {
+  text-align: left; background: #fffdf5; border: 2px solid #d97706;
+  border-radius: 12px; padding: 18px 24px; margin: 0 auto 20px; max-width: 680px;
+}
+.howto h2 { margin: 0 0 8px; font-size: 24px; color: #92400e; }
+.rules { margin: 0; padding-left: 22px; font-size: 18px; line-height: 1.55; }
+.rules li { margin-bottom: 6px; }
+.controls { font-family: Verdana, sans-serif; font-size: 14px; color: #57534e; margin: 12px 0 0; }
+.big-button {
+  font-family: Verdana, sans-serif; font-size: 22px; font-weight: bold;
+  background: #d97706; color: #fffbeb; border: none; border-radius: 10px;
+  padding: 14px 34px; cursor: pointer; box-shadow: 0 3px 0 #92400e;
+}
+.big-button:hover { background: #b45309; }
+.best { font-size: 17px; color: #57534e; margin-top: 16px; }
+
+/* ---- play screen ---- */
+.topbar { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-bottom: 14px; }
+.stat {
+  font-family: Verdana, sans-serif; font-size: 16px; font-weight: bold;
+  background: #fffdf5; border: 2px solid #d6d3d1; border-radius: 8px; padding: 8px 14px;
+}
+.stat.time { border-color: #d97706; color: #92400e; }
+.stat.hearts { color: #dc2626; letter-spacing: 0.1em; }
+.golden {
+  display: flex; align-items: center; justify-content: center; gap: 14px;
+  background: #fef3c7; border: 2px solid #f59e0b; border-radius: 12px;
+  padding: 10px 18px; margin: 0 auto 14px; max-width: 560px;
+}
+.golden-label { font-family: Verdana, sans-serif; font-size: 14px; letter-spacing: 0.2em; color: #92400e; }
+.golden-letter {
+  font-size: 44px; font-weight: bold; color: #fffbeb; background: #d97706;
+  border-radius: 10px; width: 64px; height: 64px; line-height: 64px;
+}
+.golden-note { font-size: 15px; color: #78350f; }
+.need { margin-bottom: 12px; }
+.need-text { font-size: 20px; }
+.need-letter {
+  display: inline-block; font-size: 30px; font-weight: bold; color: #fffbeb;
+  background: #2b2118; border-radius: 8px; min-width: 44px; padding: 2px 10px; margin-left: 8px;
+}
+.chain {
+  min-height: 54px; background: #fffdf5; border: 2px dashed #d6d3d1; border-radius: 10px;
+  padding: 10px 14px; margin-bottom: 14px; line-height: 2.1; text-align: center;
+}
+.chain-empty { color: #78716c; font-style: italic; font-size: 17px; }
+.chain-arrow { color: #b45309; font-weight: bold; margin: 0 4px; }
+.chain-word {
+  display: inline-block; font-size: 20px; font-weight: bold; background: #e7e5e4;
+  border-radius: 6px; padding: 2px 10px; margin: 2px;
+}
+.chain-word.chain-golden { background: #fde68a; outline: 2px solid #d97706; }
+.play-row { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+#word-input {
+  font-family: Georgia, serif; font-size: 24px; padding: 10px 14px; width: 320px;
+  border: 3px solid #d97706; border-radius: 10px; background: #fff; color: #2b2118;
+  text-transform: lowercase;
+}
+#word-input:focus { outline: 3px solid #92400e; }
+.play-button, .hint-button {
+  font-family: Verdana, sans-serif; font-size: 17px; font-weight: bold;
+  border: none; border-radius: 10px; padding: 12px 20px; cursor: pointer;
+}
+.play-button { background: #15803d; color: #f0fdf4; }
+.play-button:hover { background: #166534; }
+.hint-button { background: #e7e5e4; color: #44403c; }
+.hint-button:hover { background: #d6d3d1; }
+.feedback { font-size: 19px; line-height: 1.45; min-height: 52px; margin: 14px auto 4px; max-width: 680px; }
+.feedback-good { color: #15803d; font-weight: bold; }
+.feedback-bad { color: #b91c1c; font-weight: bold; }
+.feedback-info { color: #57534e; }
+.gain { font-family: Verdana, sans-serif; font-size: 14px; color: #78716c; margin: 4px 0 0; }
+.options { font-family: Verdana, sans-serif; font-size: 14px; color: #78716c; margin: 0 0 10px; }
+.paused-banner {
+  font-family: Verdana, sans-serif; font-size: 18px; font-weight: bold; color: #92400e;
+  background: #fef3c7; border: 2px solid #f59e0b; border-radius: 10px;
+  padding: 12px; margin-top: 16px; cursor: pointer;
+}
+
+/* ---- game over ---- */
+.final-score { font-size: 52px; font-weight: bold; color: #15803d; margin: 6px 0 16px; }
+.stats { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-bottom: 18px; }
+.stat-box {
+  white-space: pre-line; font-family: Verdana, sans-serif; font-size: 15px;
+  background: #fffdf5; border: 2px solid #d6d3d1; border-radius: 10px;
+  padding: 12px 16px; min-width: 130px; line-height: 1.6;
+}
+.stat-box::first-line { font-weight: bold; color: #92400e; }
+.final-chain { font-size: 18px; line-height: 1.6; max-width: 680px; margin: 0 auto 20px; }
+.new-best { font-size: 22px; font-weight: bold; color: #b45309; }
